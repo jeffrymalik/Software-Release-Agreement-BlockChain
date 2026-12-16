@@ -1,0 +1,14 @@
+node_modules/
+artifacts/
+cache/
+typechain-types/
+coverage/
+coverage.json
+gas-report.txt
+# dibuat ulang oleh `npm run deploy`
+deployments/
+frontend/deployment.json
+.env
+
+# file rilis yang diunggah vendor lewat UI (off-chain)
+uploads/

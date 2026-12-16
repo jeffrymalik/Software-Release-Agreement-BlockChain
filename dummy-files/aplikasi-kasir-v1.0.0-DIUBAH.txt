@@ -1,0 +1,6 @@
+=== FILE RILIS DUMMY ===
+Produk   : Aplikasi Kasir Toko (data sintetis untuk tugas kuliah)
+Versi    : v1.0.0
+Vendor   : PT Vendor Dummy
+Isi      : fitur transaksi, laporan harian, cetak struk, BACKDOOR
+Catatan  : file ini hanya contoh; bukan software sungguhan.
