@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "username": "vendor",
+      "displayName": "Vendor Sintetis",
+      "role": "vendor",
+      "salt": "d7343a034fed6a50c1b3ae9fb5b0a5e9",
+      "hash": "8aa4bc6f34d1d987aeacf073b0f28e8a08def6c5b184b9ac95b84baf4fea6c57d9480d5ec79d52656c9aa27d0ae172b49ca2e5754ca24a1cac3f6c1265dc0395"
+    },
+    {
+      "username": "klien",
+      "displayName": "Klien Sintetis",
+      "role": "client",
+      "salt": "adee8075613a354d7c84568616e7e947",
+      "hash": "ed970f9398ed52feb9e084973ec47e4399dc311405eb913b11603e8490b865312cc258107c4eb2225bdd971b8912bf940831f053318f0514734c14c5e61f14eb"
+    }
+  ]
+}
