@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uji Coba · Persetujuan Rilis Software</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.53a2 2 0 0 1-.21.9L4.72 20.55A1 1 0 0 0 5.62 22h12.76a1 1 0 0 0 .9-1.45l-5.07-10.12a2 2 0 0 1-.21-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-mark"><svg class="icon"><use href="#i-shield" /></svg></span>
+          <div>
+            <h1>Persetujuan Rilis Software</h1>
+            <p class="sub">Kelompok 4 · Uji coba</p>
+          </div>
+        </div>
+        <div class="conn" id="conn"><span class="pulse" aria-hidden="true"></span><span id="connText">Menghubungkan…</span></div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-user">
+          <span class="avatar" id="avatar" aria-hidden="true">?</span>
+          <div class="hero-text">
+            <p class="eyebrow">Uji coba sebagai</p>
+            <h2><span id="userName">-</span> <span class="tag" id="userRole">-</span></h2>
+            <code id="activeAddr" class="addr">-</code>
+            <p class="hint" id="roleHint">Semua aksi ditampilkan. Coba aksi yang bukan hak Anda dan lihat kontrak menolaknya.</p>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="hero-actions">
+            <a href="/" class="navlink"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg>Dashboard</a>
+            <button id="logoutBtn" class="ghost small"><svg class="icon"><use href="#i-logout" /></svg>Keluar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page">
+    <section class="card mode-banner">
+      <span class="card-icon c-amber"><svg class="icon"><use href="#i-flask" /></svg></span>
+      <div>
+        <h2>Mode uji coba</h2>
+        <p class="hint" id="modeHint">Semua tombol bisa dicoba oleh siapa pun. Transaksi selalu dikirim dari akun yang sedang login, dan <b>kontrak</b> yang memutuskan boleh atau tidak.</p>
+      </div>
+    </section>
+
+    <main class="grid grid-3">
+      <section class="card" data-owner="vendor">
+        <div class="card-head">
+          <span class="card-icon c-blue"><svg class="icon"><use href="#i-upload" /></svg></span>
+          <div><h2>Ajukan versi</h2><p class="hint">Hak <b>vendor</b>.</p></div>
+        </div>
+        <div class="expect" id="expReg"></div>
+        <label>ID versi <input id="regId" placeholder="v1.0.0" autocomplete="off" /></label>
+        <label>File rilis <input type="file" id="regFile" /></label>
+        <div class="hash" id="regHash">hash SHA-256: -</div>
+        <button id="regBtn" class="primary"><svg class="icon"><use href="#i-upload" /></svg>Ajukan</button>
+      </section>
+
+      <section class="card" data-owner="client">
+        <div class="card-head">
+          <span class="card-icon c-green"><svg class="icon"><use href="#i-check" /></svg></span>
+          <div><h2>Setujui versi</h2><p class="hint">Hak <b>klien</b>.</p></div>
+        </div>
+        <div class="expect" id="expApp"></div>
+        <label>Versi
+          <select id="appId"><option value="">— belum ada versi —</option></select>
+        </label>
+        <fieldset class="radio-group">
+          <legend>Hash yang dikirim</legend>
+          <label class="radio"><input type="radio" name="appSrc" value="registered" checked /> Hash terdaftar (file asli)</label>
+          <label class="radio"><input type="radio" name="appSrc" value="file" /> File lain (uji hash tidak cocok)</label>
+        </fieldset>
+        <input type="file" id="appFile" hidden aria-label="File lain untuk disetujui" />
+        <div class="hash" id="appHash">hash SHA-256: -</div>
+        <button id="appBtn" class="success"><svg class="icon"><use href="#i-check" /></svg>Setujui</button>
+      </section>
+
+      <section class="card" data-owner="client">
+        <div class="card-head">
+          <span class="card-icon c-red"><svg class="icon"><use href="#i-x" /></svg></span>
+          <div><h2>Tolak versi</h2><p class="hint">Hak <b>klien</b>, alasan wajib.</p></div>
+        </div>
+        <div class="expect" id="expRej"></div>
+        <label>Versi
+          <select id="rejId"><option value="">— belum ada versi —</option></select>
+        </label>
+        <label>Alasan penolakan
+          <textarea id="rejReason" rows="3" placeholder="Kosongkan untuk menguji aturan alasan wajib"></textarea>
+        </label>
+        <div class="hint" id="rejCount">0 / 500 byte</div>
+        <button id="rejBtn" class="danger"><svg class="icon"><use href="#i-x" /></svg>Tolak</button>
+      </section>
+    </main>
+
+    <section class="card result-card" id="resultCard" aria-live="polite">
+      <div class="card-head">
+        <span class="card-icon c-navy"><svg class="icon"><use href="#i-target" /></svg></span>
+        <div><h2>Hasil percobaan terakhir</h2><p class="hint">Keputusan kontrak dan penjelasannya.</p></div>
+      </div>
+      <div id="lastResult" class="outcome idle">Belum ada percobaan. Pilih salah satu aksi di atas.</div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <div class="card-head">
+          <span class="card-icon c-navy"><svg class="icon"><use href="#i-layers" /></svg></span>
+          <div><h2>Daftar versi</h2><p class="hint">Status setelah percobaan, dibaca langsung dari kontrak.</p></div>
+        </div>
+        <button id="refreshBtn" class="secondary small"><svg class="icon"><use href="#i-refresh" /></svg>Muat ulang</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table-compact">
+          <thead><tr><th>ID versi</th><th>File</th><th>Hash file</th><th>Status</th><th>Alasan penolakan</th></tr></thead>
+          <tbody id="releases"><tr><td colspan="5" class="empty">Belum ada data</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <div class="card-head">
+          <span class="card-icon c-navy"><svg class="icon"><use href="#i-activity" /></svg></span>
+          <div><h2>Log transaksi</h2><p class="hint">Tx hash, receipt, gas, dan event dari setiap percobaan.</p></div>
+        </div>
+        <button id="clearLog" class="secondary small">Bersihkan</button>
+      </div>
+      <div id="log"><p class="empty">Belum ada aktivitas.</p></div>
+    </section>
+
+    <footer>
+      <span>Aksi yang ditolak kontrak hanya disimulasikan: tidak ada transaksi yang dikirim dan data tidak berubah. Aksi yang <b>sah</b> benar-benar dicatat di kontrak.</span>
+    </footer>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="/vendor/ethers.umd.min.js"></script>
+  <script src="common.js"></script>
+  <script src="ujicoba.js"></script>
+</body>
+</html>

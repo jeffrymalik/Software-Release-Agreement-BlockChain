@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masuk · Persetujuan Rilis Software</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="login-shell">
+    <aside class="login-side">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon"><use href="#i-shield" /></svg></span>
+        <div>
+          <h1>Persetujuan Rilis Software</h1>
+          <p>Capstone Blockchain · Studi Kasus 4</p>
+        </div>
+      </div>
+      <!-- Foto: taruh file di frontend/img/login.jpg -->
+      <figure class="login-photo">
+        <img src="img/login.jpg" alt="Foto Persetujuan Rilis Software"
+             onerror="this.parentElement.classList.add('missing'); this.remove();" />
+        <figcaption class="photo-missing">Foto belum ada.<br />Taruh file di <code>frontend/img/login.jpg</code></figcaption>
+      </figure>
+    </aside>
+
+    <form class="card login" id="loginForm" autocomplete="on">
+      <div>
+        <h2>Masuk</h2>
+        <p class="hint">Gunakan akun <b>vendor</b> atau <b>klien</b>.</p>
+      </div>
+      <label for="username">Username
+        <input name="username" id="username" autocomplete="username" required autofocus />
+      </label>
+      <label for="password">Password
+        <span class="pw-wrap">
+          <input name="password" id="password" type="password" autocomplete="current-password" required />
+          <button type="button" class="pw-toggle" id="pwToggle" aria-controls="password" aria-pressed="false">Lihat</button>
+        </span>
+      </label>
+      <div id="loginError" class="result" role="alert"></div>
+      <button type="submit" id="loginBtn" class="primary"><svg class="icon"><use href="#i-lock" /></svg>Masuk</button>
+    </form>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>
