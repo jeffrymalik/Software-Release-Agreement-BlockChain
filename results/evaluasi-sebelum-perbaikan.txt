@@ -1,0 +1,42 @@
+Compiled 1 Solidity file successfully (evm target: paris).
+
+
+  ReleaseApproval - Studi Kasus 4: Persetujuan rilis software
+    Deploy
+      ✔ menyimpan alamat vendor dan klien yang tetap (645ms)
+      ✔ menolak vendor dan klien dengan alamat yang sama
+    [WAJIB 1] Sukses: klien menyetujui versi pertama
+      tx hash   : 0x4b5ee9d286aab0e7464f5a33ecef2a3c40d20d7974cb7a5b785b9347378539f3
+      block     : 3 | gasUsed: 33333
+      event     : ReleaseApproved
+      ✔ menghasilkan tx hash, receipt, event ReleaseApproved, dan state akhir Disetujui
+      ✔ pendaftaran oleh vendor mengeluarkan event ReleaseSubmitted dan status Diajukan
+    [WAJIB 2] Penolakan karena aktor
+      ✔ vendor tidak bisa menyetujui versinya sendiri
+      ✔ akun luar tidak bisa menyetujui
+      ✔ klien atau akun luar tidak bisa mendaftarkan versi
+    [WAJIB 3] Penolakan karena aturan
+      ✔ vendor tidak bisa mengganti hash pada ID versi yang sudah terdaftar
+      ✔ hash tetap tidak bisa diganti meski versi sudah disetujui
+      ✔ klien tidak bisa menyetujui versi yang sama dua kali
+      ✔ klien tidak bisa menyetujui jika hash yang ia periksa berbeda dari yang terdaftar
+      ✔ klien tidak bisa menyetujui ID versi yang belum terdaftar
+      ✔ menolak ID versi kosong dan hash nol
+    Pemeriksaan file pengganti dan revisi
+      ✔ file yang diubah gagal diverifikasi terhadap versi yang disetujui
+      ✔ revisi mendapat ID baru dan belum disetujui meski versi lama sudah disetujui
+    [EVALUASI] Hash yang sama tidak boleh dipakai di ID versi lain
+      1) menolak pendaftaran file v1.0.0 (sudah disetujui) dengan ID baru
+
+
+  15 passing (797ms)
+  1 failing
+
+  1) ReleaseApproval - Studi Kasus 4: Persetujuan rilis software
+       [EVALUASI] Hash yang sama tidak boleh dipakai di ID versi lain
+         menolak pendaftaran file v1.0.0 (sudah disetujui) dengan ID baru:
+     AssertionError: Expected transaction to be reverted with custom error 'HashAlreadyRegistered', but it didn't revert
+      at Context.<anonymous> (test/ReleaseApproval.test.js:260:7)
+
+
+
