@@ -56,13 +56,17 @@ async function main() {
     console.log(`      hash ${tx.hash}`);
     console.log(`      receipt: status ${r.status}, block ${r.blockNumber}, gas ${r.gasUsed}, ${ms} ms, event ${events.join(", ")}`);
   };
+  // Nomor blok dibaca langsung lewat RPC (eth_blockNumber). provider.getBlockNumber()
+  // di ethers v6 memakai cache singkat, sehingga bisa memberi angka basi dan
+  // memunculkan peringatan "ada blok baru" palsu.
+  const blokSekarang = async () => Number(await provider.send("eth_blockNumber", []));
   const ditolak = async (label, fn) => {
-    const blokSebelum = await provider.getBlockNumber();
+    const blokSebelum = await blokSekarang();
     try {
       await fn();
       console.log(`  ✘ ${label}: TIDAK ditolak (seharusnya ditolak!)`);
     } catch (e) {
-      if ((await provider.getBlockNumber()) !== blokSebelum) console.log("  ! ada blok baru: transaksi gagal sempat ditambang");
+      if ((await blokSekarang()) !== blokSebelum) console.log("  ! ada blok baru: transaksi gagal sempat ditambang");
       let err = e.shortMessage || e.message;
       try {
         const p = e.revert || iface.parseError(e.data);

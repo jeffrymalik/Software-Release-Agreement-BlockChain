@@ -23,10 +23,11 @@
           <p>Capstone Blockchain · Studi Kasus 4</p>
         </div>
       </div>
-      <!-- Foto: taruh file di frontend/img/login.jpg -->
+      <!-- Foto: taruh foto kelompok di frontend/img/login.jpg.
+           Jika belum ada, dipakai ilustrasi frontend/img/login.svg. -->
       <figure class="login-photo">
-        <img src="img/login.jpg" alt="Foto Persetujuan Rilis Software"
-             onerror="this.parentElement.classList.add('missing'); this.remove();" />
+        <img src="img/login.jpg" alt="Ilustrasi persetujuan rilis software: file vendor, hash SHA-256, blockchain, dan persetujuan klien"
+             onerror="if (!this.dataset.fallback) { this.dataset.fallback = '1'; this.src = 'img/login.svg'; } else { this.parentElement.classList.add('missing'); this.remove(); }" />
         <figcaption class="photo-missing">Foto belum ada.<br />Taruh file di <code>frontend/img/login.jpg</code></figcaption>
       </figure>
     </aside>

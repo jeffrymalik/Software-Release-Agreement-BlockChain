@@ -1,33 +1,33 @@
 {
   "meta": {
-    "waktu": "2026-12-08T13:28:52.068Z",
+    "waktu": "2026-12-20T21:30:22.894Z",
     "rpc": "http://127.0.0.1:8545",
     "chainId": 31337,
-    "kontrakPengukuran": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "kontrakPengukuran": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
     "ulanganPerOperasi": 5,
-    "node": "v22.23.5",
+    "node": "v24.21.0",
     "catatan": "Jaringan Hardhat lokal (automine). Latensi lokal TIDAK sama dengan finality jaringan produksi. Harga gas efektif adalah harga simulasi Hardhat, bukan harga pasar; biaya dalam ETH hanya ilustrasi."
   },
   "summary": {
     "registerRelease": {
       "n": 5,
-      "gasMedian": 98100,
-      "gasMin": 98100,
-      "gasMax": 98100,
-      "latensiMedianMs": 49.73,
-      "latensiMinMs": 49.23,
-      "latensiMaxMs": 61.8,
-      "biayaMedianETH": "0.0001071243476091"
+      "gasMedian": 98153,
+      "gasMin": 98153,
+      "gasMax": 98153,
+      "latensiMedianMs": 75.29,
+      "latensiMinMs": 60.89,
+      "latensiMaxMs": 100.82,
+      "biayaMedianETH": "0.000102253458867835"
     },
     "approveRelease": {
       "n": 5,
-      "gasMedian": 33345,
-      "gasMin": 33345,
-      "gasMax": 33345,
-      "latensiMedianMs": 48.16,
-      "latensiMinMs": 46.61,
-      "latensiMaxMs": 60.38,
-      "biayaMedianETH": "0.000036030272816655"
+      "gasMedian": 33581,
+      "gasMin": 33581,
+      "gasMax": 33581,
+      "latensiMedianMs": 64.27,
+      "latensiMinMs": 55.09,
+      "latensiMaxMs": 87.97,
+      "biayaMedianETH": "0.000034809099347736"
     }
   }
 }

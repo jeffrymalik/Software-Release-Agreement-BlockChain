@@ -4,3 +4,5 @@ Versi    : v1.0.1
 Vendor   : PT Vendor Dummy
 Isi      : fitur transaksi, laporan harian, cetak struk, perbaikan pembulatan
 Catatan  : file ini hanya contoh; bukan software sungguhan.
+
+revisian

@@ -27,7 +27,7 @@ if (bytes(versionOfHash[fileHash]).length != 0) {
 }
 ```
 
-**Hasil uji ulang** (`results/evaluasi-sesudah-perbaikan.txt`): **16 passing, 0 failing.**
+**Hasil uji ulang** (`results/evaluasi-sesudah-perbaikan.txt`): **16 passing, 0 failing.** Angka 16 adalah jumlah tes saat evaluasi ini dilakukan. Setelah itu ditambah tes penolakan oleh klien, sehingga total sekarang **22 tes** dan semuanya lulus (`npm test`).
 
 **Dampak samping.** Dengan aturan ini, file yang sama tidak bisa didaftarkan ulang di kontrak yang sama. Karena itu `scripts/demo.js` selalu men-deploy kontrak baru supaya demo bisa diulang.
 
@@ -48,7 +48,9 @@ Hal serupa terjadi di tes: signer Hardhat in-process langsung mengirim transaksi
 - UI juga menangani kasus yang tetap lolos ke jaringan: menampilkan tx hash, receipt status 0, dan alasan revert.
 - Tes penolakan aktor sekarang memeriksa bahwa jika ada blok baru, receipt-nya berstatus 0 dan tidak berisi event.
 
-**Uji ulang.** Pada `npm run demo`, keempat penolakan ditolak sebelum broadcast, dan tidak ada blok baru yang muncul untuk penolakan.
+**Uji ulang.** Pada `npm run demo`, semua penolakan ditolak sebelum broadcast, dan tidak ada blok baru yang muncul untuk penolakan (dicek juga di log node: tidak ada `eth_sendTransaction` yang gagal).
+
+**Catatan perbaikan pada alat ukur demo.** Saat uji ulang dari salinan repo yang bersih, `npm run demo` sempat menampilkan peringatan palsu "ada blok baru". Log node menunjukkan tidak ada transaksi gagal yang ditambang. Penyebabnya, `provider.getBlockNumber()` di ethers v6 memakai cache singkat sehingga nomor blok "sebelum" bisa basi. `scripts/demo.js` sekarang membaca nomor blok langsung lewat `eth_blockNumber`, dan peringatan palsu itu tidak muncul lagi.
 
 ## B. Pengukuran gas dan waktu submit-ke-receipt
 
@@ -56,39 +58,39 @@ Hal serupa terjadi di tes: signer Hardhat in-process langsung mengirim transaksi
 - Operasi: `registerRelease` (vendor) dan `approveRelease` (klien), 5 ulangan per operasi.
 - Kondisi setara: kontrak baru khusus pengukuran; ID dengan panjang sama (`ukur-01`…`ukur-05`); setiap ulangan menulis slot storage baru; ada 1 putaran pemanasan yang tidak dihitung; operasi diselang-seling (daftar, setuju, daftar, …).
 - Waktu diukur dari sebelum `sendTransaction` dipanggil sampai receipt diterima. Ini sudah termasuk estimasi gas, broadcast, dan mining lokal.
-- Lingkungan: Node v22, Hardhat 2 dengan automine, satu laptop.
+- Lingkungan: Node v24, Hardhat 2 dengan automine, satu laptop. Pengukuran terakhir dijalankan 21 Desember 2026 pada kontrak versi akhir (sudah termasuk fitur penolakan dengan alasan), dari salinan repo yang bersih.
 
 **Data mentah**: `results/pengukuran-mentah.csv` (lengkap dengan tx hash dan block).
 
 | Operasi | Ulangan | gasUsed | effectiveGasPrice (wei) | Biaya eksekusi (ETH) | Latensi (ms) |
 |---|---|---|---|---|---|
-| registerRelease | 1 | 98 100 | 1 156 736 816 | 0.0001134759 | 49.48 |
-| registerRelease | 2 | 98 100 | 1 120 076 747 | 0.0001098795 | 61.80 |
-| registerRelease | 3 | 98 100 | 1 091 991 311 | 0.0001071243 | 49.23 |
-| registerRelease | 4 | 98 100 | 1 070 474 938 | 0.0001050136 | 49.73 |
-| registerRelease | 5 | 98 100 | 1 053 991 153 | 0.0001033965 | 50.88 |
-| approveRelease | 1 | 33 345 | 1 137 208 781 | 0.0000379202 | 49.03 |
-| approveRelease | 2 | 33 345 | 1 105 116 235 | 0.0000368501 | 46.61 |
-| approveRelease | 3 | 33 345 | 1 080 529 999 | 0.0000360303 | 47.80 |
-| approveRelease | 4 | 33 345 | 1 061 694 378 | 0.0000354022 | 60.38 |
-| approveRelease | 5 | 33 345 | 1 047 264 328 | 0.0000349210 | 48.16 |
+| registerRelease | 1 | 98 153 | 1 071 179 001 | 0.0001051394 | 92.10 |
+| registerRelease | 2 | 98 153 | 1 054 530 614 | 0.0001035053 | 73.38 |
+| registerRelease | 3 | 98 153 | 1 041 776 195 | 0.0001022535 | 100.82 |
+| registerRelease | 4 | 98 153 | 1 032 004 967 | 0.0001012944 | 60.89 |
+| registerRelease | 5 | 98 153 | 1 024 519 177 | 0.0001005596 | 75.29 |
+| approveRelease | 1 | 33 581 | 1 062 310 737 | 0.0000356735 | 64.27 |
+| approveRelease | 2 | 33 581 | 1 047 736 589 | 0.0000351840 | 64.13 |
+| approveRelease | 3 | 33 581 | 1 036 571 256 | 0.0000348091 | 87.97 |
+| approveRelease | 4 | 33 581 | 1 028 017 436 | 0.0000345219 | 68.97 |
+| approveRelease | 5 | 33 581 | 1 021 464 308 | 0.0000343018 | 55.09 |
 
 **Ringkasan**
 
 | Operasi | n | Gas median | Gas rentang | Latensi median | Latensi rentang | Biaya median |
 |---|---|---|---|---|---|---|
-| registerRelease | 5 | 98 100 | 98 100–98 100 | 49.73 ms | 49.23–61.80 ms | 0.000107 ETH |
-| approveRelease | 5 | 33 345 | 33 345–33 345 | 48.16 ms | 46.61–60.38 ms | 0.000036 ETH |
+| registerRelease | 5 | 98 153 | 98 153–98 153 | 75.29 ms | 60.89–100.82 ms | 0.000102 ETH |
+| approveRelease | 5 | 33 581 | 33 581–33 581 | 64.27 ms | 55.09–87.97 ms | 0.000035 ETH |
 
 Biaya eksekusi = gas terpakai × harga efektif (`effectiveGasPrice` dari receipt).
 
 **Batas hasil**
-1. **Latensi lokal ≠ finality produksi.** Angka ±50 ms hanyalah waktu RPC + mining instan Hardhat di satu mesin. Di Ethereum mainnet, satu blok sekitar 12 detik dan finality ekonomis sekitar 13 menit. Di L2, waktunya berbeda lagi.
+1. **Latensi lokal ≠ finality produksi.** Angka ±55–100 ms hanyalah waktu RPC + mining instan Hardhat di satu mesin. Di Ethereum mainnet, satu blok sekitar 12 detik dan finality ekonomis sekitar 13 menit. Di L2, waktunya berbeda lagi.
 2. **Harga gas adalah simulasi Hardhat.** Harga turun di setiap blok karena base fee EIP-1559 menyesuaikan diri pada blok yang hampir kosong. Harga ini bukan harga pasar, jadi biaya dalam ETH hanyalah ilustrasi. Di jaringan nyata, kalikan gasUsed dengan harga gas saat itu.
-3. **Gas bergantung pada data.** Panjang `versionId` memengaruhi gas. Misalnya `v1.0.0` pada tes menghasilkan 33 333 gas, sedangkan `ukur-01` 33 345. Pendaftaran **pertama** di kontrak baru lebih mahal (±115 rb gas) karena menulis `releaseCount` dari nol; itu sebabnya ada pemanasan.
-4. **Sampel kecil** (n = 5). Nilai maksimum ±60 ms adalah pencilan akibat jitter OS/JIT, bukan sifat kontrak.
+3. **Gas bergantung pada data.** Panjang `versionId` memengaruhi gas. Misalnya `v1.0.0` pada tes menghasilkan 33 569 gas, sedangkan `ukur-01` 33 581. Pendaftaran **pertama** di kontrak baru lebih mahal (±115 rb gas) karena menulis `releaseCount` dari nol; itu sebabnya ada pemanasan.
+4. **Sampel kecil** (n = 5). Rentang latensi cukup lebar (55–101 ms) dan nilai tertinggi adalah pencilan akibat jitter OS/JIT, bukan sifat kontrak. Gas tetap sama di setiap ulangan karena kondisinya setara.
 5. Satu node tanpa beban lain, sehingga tidak ada antrean mempool atau kompetisi fee.
 
 ## C. Keputusan
 
-Kontrak layak untuk kebutuhan “klien bisa membuktikan file yang dirilis = file yang ia setujui” ketika tidak ada operator netral. Biayanya dua transaksi per versi (±131 rb gas total). Jika organisasi sudah punya pihak tepercaya, **database ber-audit log + tanda tangan digital** lebih murah dan cukup. Lihat `docs/DESAIN.md`.
+Kontrak layak untuk kebutuhan “klien bisa membuktikan file yang dirilis = file yang ia setujui” ketika tidak ada operator netral. Biayanya dua transaksi per versi (±132 rb gas total). Jika organisasi sudah punya pihak tepercaya, **database ber-audit log + tanda tangan digital** lebih murah dan cukup. Lihat `docs/DESAIN.md`.

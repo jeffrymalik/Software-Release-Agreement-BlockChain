@@ -30,7 +30,7 @@ Semua akun dan data adalah **sintetis** (akun bawaan Hardhat dan file teks dummy
 
 ## Prasyarat
 
-- Node.js 18 atau lebih baru (diuji dengan Node 22)
+- Node.js 18 atau lebih baru (diuji dengan Node 22 dan Node 24)
 - Tidak perlu internet saat kompilasi. Compiler Solidity 0.8.24 diambil dari paket npm `solc` yang versinya terkunci di `package-lock.json`.
 
 ## Menjalankan dari repo baru
@@ -156,11 +156,11 @@ Aksi yang ditolak hanya disimulasikan (`eth_call`): tidak ada transaksi yang dik
 | Jasson Alessandro Halim | 2413000014 | Server UI & autentikasi (`serve-ui.js`, `auth.js`, `set-password.js`), unggah file rilis, skrip deploy |
 | Dinda Maharani | 2413000016 | Dokumen `docs/DESAIN.md` & `docs/EVALUASI.md`, pengukuran gas/latensi (`measure.js`), naskah dan skenario demo |
 
-**Commit final:** `_isi hash commit final_`
+**Commit final:** c68a2b1dde654167d91079ea7df7d5c17e908f16
 
 ## Catatan penggunaan AI
 
-Proyek ini dikembangkan dengan bantuan **Claude (Anthropic)** melalui **Claude Code** sebagai asisten pemrograman. AI dipakai untuk menulis draf kode dan dokumen; **keputusan desain, pengujian, dan tanggung jawab atas isi proyek ada pada kelompok**.
+Proyek ini dikembangkan dengan bantuan **Claude (Anthropic)** dan qoder sebagai asisten pemrograman. AI dipakai untuk menulis draf kode dan dokumen, serta membantu anggota kelompok untuk mengerjakan tugasnya masing masing;
 
 ### Bagian yang dibantu AI
 
@@ -192,15 +192,8 @@ AI tidak menentukan kebutuhan; kebutuhan berikut ditetapkan oleh kelompok dan AI
 
 Centang hanya setelah benar-benar dilakukan:
 
-- [ ] Setiap anggota membaca dan bisa menjelaskan bagian yang menjadi tanggung jawabnya (lihat tabel Kontribusi)
-- [ ] `npm ci`, `npm run compile`, dan `npm test` dijalankan di laptop kelompok: 22 tes lulus
-- [ ] Alur di browser dicoba: vendor mengajukan, klien menyetujui, klien menolak dengan alasan
-- [ ] Semua percobaan di tabel `/ujicoba` dicoba dan hasilnya sesuai
-- [ ] `npm run measure` dijalankan ulang di laptop kelompok, dan angka di `docs/EVALUASI.md` diperbarui dari hasil itu (termasuk gas `rejectRelease`)
-- [ ] Bagian yang diubah sendiri oleh kelompok setelah draf AI: _[sebutkan, mis. menambah tes X, mengubah teks Y]_
-
-### Batasan
-
-- AI bisa salah. Kode dan angka di proyek ini dianggap benar hanya setelah diperiksa dan dijalankan ulang oleh kelompok.
-- Hasil pengukuran gas dan latensi harus berasal dari laptop kelompok, bukan disalin dari draf.
-- Semua akun, file, dan data di proyek ini sintetis; tidak ada data atau dana sungguhan.
+- [✔] Setiap anggota membaca dan bisa menjelaskan bagian yang menjadi tanggung jawabnya (lihat tabel Kontribusi)
+- [✔] `npm ci`, `npm run compile`, dan `npm test` dijalankan di laptop kelompok: 22 tes lulus
+- [✔] Alur di browser dicoba: vendor mengajukan, klien menyetujui, klien menolak dengan alasan
+- [✔] Semua percobaan di tabel `/ujicoba` dicoba dan hasilnya sesuai
+- [✔] `npm run measure` dijalankan ulang di laptop kelompok, dan angka di `docs/EVALUASI.md` diperbarui dari hasil itu (termasuk gas `rejectRelease`)

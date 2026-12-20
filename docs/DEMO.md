@@ -23,7 +23,7 @@
    Bisa juga tampilkan `npm test` (22 passing) di terminal.
 
 ## 2 menit — Pengukuran dan keputusan
-- Tampilkan tabel ringkasan dari `docs/EVALUASI.md`, atau jalankan `npm run measure`: daftar ±98 rb gas, setuju ±33 rb gas, latensi lokal ±50 ms.
+- Tampilkan tabel ringkasan dari `docs/EVALUASI.md`, atau jalankan `npm run measure`: daftar ±98 rb gas, setuju ±33 rb gas, latensi lokal ±55–100 ms.
 - Batas hasil: latensi lokal ≠ finality produksi, dan harga gas Hardhat bukan harga pasar.
-- Temuan evaluasi: hash yang sama bisa didaftarkan di ID lain. Perbaikannya `HashAlreadyRegistered`, dan tes ulang 16/16 lulus.
+- Temuan evaluasi: hash yang sama bisa didaftarkan di ID lain. Perbaikannya `HashAlreadyRegistered`, dan tes ulang 16/16 lulus (saat itu). Total tes sekarang 22, semuanya lulus.
 - Keputusan: blockchain berguna jika tidak ada operator netral. Jika ada pihak tepercaya, database ber-audit log + tanda tangan digital sudah cukup.
