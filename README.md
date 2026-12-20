@@ -156,7 +156,7 @@ Aksi yang ditolak hanya disimulasikan (`eth_call`): tidak ada transaksi yang dik
 | Jasson Alessandro Halim | 2413000014 | Server UI & autentikasi (`serve-ui.js`, `auth.js`, `set-password.js`), unggah file rilis, skrip deploy |
 | Dinda Maharani | 2413000016 | Dokumen `docs/DESAIN.md` & `docs/EVALUASI.md`, pengukuran gas/latensi (`measure.js`), naskah dan skenario demo |
 
-**Commit final:** c68a2b1dde654167d91079ea7df7d5c17e908f16
+**Commit final:** `0d9c0d59bc91d4874041369e83d80652e0439104`
 
 ## Catatan penggunaan AI
 
